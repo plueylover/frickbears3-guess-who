@@ -300,9 +300,9 @@ const characters = [
         grey: "./assets/char/sTile_GrimmFoxy_1.png"
     },
             {
-        name: "Lolzhax",
-        normal: "./assets/char/sTile_Lolzhax_0.png",
-        grey: "./assets/char/sTile_Lolzhax_1.png"
+        name: "LolzHax",
+        normal: "./assets/char/sTile_LolzHax_0.png",
+        grey: "./assets/char/sTile_LolzHax_1.png"
     },
             {
         name: "Freddy Frostbear",
