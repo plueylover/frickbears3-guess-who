@@ -1,0 +1,147 @@
+
+@font-face {
+    font-family: 'frickbears-computer';
+    src: url('assets/fonts/frickbears-computer.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background-color: #202b40;
+    color: white;
+    text-align: center;
+    font-family: 'frickbears-computer', system-ui;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 72px;
+    margin-bottom: 8px;
+}
+
+p {
+    color: #cccccc;
+        font-size: 36px;
+}
+
+/* GRID */
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 96px);
+    justify-content: center;
+    gap: 16px 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* CHARACTER TILE */
+
+.character-tile {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    image-rendering: pixelated;
+}
+
+.character-tile:hover {
+    outline: 7px solid white;
+    outline-offset: 0px;
+}
+
+/* TILE BASE */
+
+.tile-base {
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    top: 0;
+    left: 0;
+    image-rendering: pixelated;
+}
+
+/* IMAGE */
+
+.character-image {
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    top: 0;
+    left: 0;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+/* MOBILE $#!% */
+
+@media (max-width: 500px) {
+    .character-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 96px);
+    justify-content: center;
+    /* gap: 5px; */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+}
+
+/* TOP BAR */
+
+.toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    padding: 15px;
+    background-color: #202b40;
+}
+
+/* RESET */
+
+#reset-button {
+    font-family: 'frickbears-computer', sans-serif;
+    font-size: 20px;
+
+    padding: 10px 20px;
+
+    color: white;
+    background-color: #35445f;
+
+    border: 2px solid white;
+    cursor: pointer;
+}
+
+#reset-button:hover {
+    background-color: #526582;
+}
+
+/* HOVER NAME */
+
+#hover-display {
+    width: 250px;
+    padding: 10px;
+
+    font-size: 20px;
+    color: white;
+
+    border: 2px solid white;
+    background-color: #35445f;
+}
