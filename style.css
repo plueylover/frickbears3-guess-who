@@ -1,7 +1,7 @@
 
 @font-face {
     font-family: 'frickbears-computer';
-    src: url('assets/fonts/frickbears-computer.ttf') format('truetype');
+    src: url('./assets/fonts/frickbears-computer.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
