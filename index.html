@@ -1,16 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FB3 Guess Who?</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="toolbar">
-        <button id="reset-button">RESET BOARD</button>
+        <button id="reset-button">RESET</button>
         <div id="hover-display">-</div>
+        <button id="notes-button">Notes</button>
     </div>
 
     <header>
@@ -20,10 +22,31 @@
 
     <main>
         <div id="character-grid" class="character-grid">
-            <!-- MADE BY JS -->
+            <!-- made with js -->
         </div>
     </main>
 
+
+    <!-- NOTES SCREEN -->
+    <div id="notes-screen" class="notes-screen hidden">
+        <div class="notes-window">
+            <div class="notes-header">
+                <h2>Your Beautiful Notes</h2>
+                <button id="close-notes">X</button>
+            </div>
+
+            <textarea
+                id="notes-textarea"
+                placeholder="Write your notes here..."
+                spellcheck="false"
+            ></textarea>
+        </div>
+    </div>
+
+
     <script src="script.js"></script>
 </body>
+
+<!-- <div style="height: 1550px"></div> -->
+
 </html>

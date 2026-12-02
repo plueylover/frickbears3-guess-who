@@ -1,8 +1,11 @@
 
 const BASE_NORMAL = "./assets/tile base/sTileBase_0.png";
 const BASE_CLICKED = "./assets/tile base/sTileBase_1.png";
+const CLICK_SOUND = new Audio("./assets/sound/sfxClick.ogg");
+const UNCLICK_SOUND = new Audio("./assets/sound/sfxBump.ogg");
 
-// CHAR LIST
+
+// char list jesus CHRIST...
 const characters = [
     {
         name: "Freddy",
@@ -465,7 +468,13 @@ const characters = [
 // character board
 const grid = document.getElementById("character-grid");
 const resetButton = document.getElementById("reset-button");
+const notesButton = document.getElementById("notes-button");
 const hoverDisplay = document.getElementById("hover-display");
+const notesScreen = document.getElementById("notes-screen");
+const notesTextArea = document.getElementById("notes-textarea");
+const closeNotesButton = document.getElementById("close-notes");
+
+notesTextArea.value = localStorage.getItem("fb3-notes") || "";
 
 characters.forEach(character => {
 
@@ -492,16 +501,22 @@ characters.forEach(character => {
         const eliminated = tile.dataset.eliminated === "true";
 
         if (eliminated) {
-            // Restore 
+            // unclick 
             portrait.src = character.normal;
             base.src = BASE_NORMAL;
             tile.dataset.eliminated = "false";
+            const cloneUNCLICK = UNCLICK_SOUND.cloneNode();
+            cloneUNCLICK.volume = 0.25;
+            cloneUNCLICK.play();
 
         } else {
-            // Eliminate 
+            // eliminate 
             portrait.src = character.grey;
             base.src = BASE_CLICKED;
             tile.dataset.eliminated = "true";
+            const cloneCLICK = CLICK_SOUND.cloneNode();
+            cloneCLICK.volume = 0.25;
+            cloneCLICK.play();
         }
 
     });
@@ -523,8 +538,11 @@ characters.forEach(character => {
 // RESET ELIMINATED
 resetButton.addEventListener("click", () => {
 
-    const tiles = document.querySelectorAll(".character-tile");
+    const cloneCLICK = CLICK_SOUND.cloneNode();
+    cloneCLICK.volume = 0.25;
+    cloneCLICK.play();
 
+    const tiles = document.querySelectorAll(".character-tile");
     tiles.forEach(tile => {
 
         const portrait = tile.querySelector(".character-image");
@@ -538,5 +556,32 @@ resetButton.addEventListener("click", () => {
         tile.dataset.eliminated = "false";
 
     });
+
+});
+
+// NOTES (WIP)
+notesButton.addEventListener("click", () => {
+
+    const cloneCLICK = CLICK_SOUND.cloneNode();
+    cloneCLICK.volume = 0.25;
+    cloneCLICK.play();
+
+    notesScreen.classList.remove("hidden");
+
+});
+
+closeNotesButton.addEventListener("click", () => {
+
+    const cloneUNCLICK = UNCLICK_SOUND.cloneNode();
+    cloneUNCLICK.volume = 0.25;
+    cloneUNCLICK.play();
+
+    notesScreen.classList.add("hidden");
+
+});
+
+notesTextArea.addEventListener("input", () => {
+
+    localStorage.setItem("fb3-notes", notesTextarea.value);
 
 });
