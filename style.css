@@ -86,19 +86,6 @@ p {
     pointer-events: none;
 }
 
-/* MOBILE $#!% */
-
-@media (max-width: 500px) {
-    .character-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, 96px);
-    justify-content: center;
-    /* gap: 5px; */
-    max-width: 1200px;
-    margin: 0 auto;
-}
-}
-
 .toolbar {
     width: 100%;
     position: fixed;
@@ -258,6 +245,36 @@ p {
 #notes-textarea:focus {
     border-color: #404040;
 }
+
+/* MOBILE $#!% */
+
+@media (max-width: 500px) {
+    .character-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 96px);
+    justify-content: center;
+    /* gap: 5px; */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+    h1 {
+        font-size: 36px;
+    }
+    p {
+        font-size: 18px;
+    }
+    #reset-button {
+        font-size: 15px;
+    }
+    #notes-button {
+        font-size: 15px;
+    }
+    #hover-display {
+        font-size: 15px;
+    }
+}
+
+/* specifically notes stuff */
 
 @media (max-width: 500px) {
 
